@@ -130,3 +130,114 @@ const addArrow = (a, b) => a + b;
 //event listener callbacks get their this keyword set to the element that the event handler is attached to
 
 console.log('----- The this Keyword -----');
+
+console.log(this); // window object, because this is in the global execution context
+
+const calcAge2 = function (birthYear) {
+  console.log(2037 - birthYear);
+  console.log(this); // undefined, because this is in a regular function in strict mode
+};
+
+calcAge2(1991);
+
+const calcAgeArrow = birthYear => {
+  console.log(2037 - birthYear);
+  console.log(this); // lexical this, because this is in an arrow function, and it inherits this from the parent scope (global execution context), so it points to the window object
+};
+
+calcAgeArrow(1991);
+
+const jonas = {
+  year: 1991,
+  calcAge: function () {
+    console.log(this);
+    console.log(2037 - this.year);
+  },
+};
+
+jonas.calcAge(); // jonas object, because this is in a method, and it points to the object that is calling the method
+
+const matilda = {
+  year: 2017,
+};
+
+matilda.calcAge = jonas.calcAge; // method borrowing, matilda object now has a calcAge method that points to the same function as jonas.calcAge
+
+matilda.calcAge(); // matilda object, because this is in a method, and it points to the object that is calling the method
+
+const f = jonas.calcAge; // function reference, f now points to the same function as jonas.calcAge
+
+//f(); // Uncaught TypeError: Cannot read properties of undefined (reading 'year'), because this is in a regular function, and it points to undefined in strict mode
+
+//
+//
+// Regular functions vs. Arrow functions
+//
+//
+
+console.log(`----- Regular functions vs. Arrow functions -----`);
+
+// we should never use arrow functions as METHODS, because they do not have their own THIS keyword, and they inherit it from the parent scope (global execution context), so it points to the window object
+
+// so in METHODS we should always use REGULAR FUNCTIONS (name: function() {} or function name() {})
+
+const jonas2 = {
+  firstName: 'Jonas',
+  year: 1991,
+  calcAge: function () {
+    console.log(this);
+    console.log(2037 - this.year);
+
+    // Solution 1: use a regular function, and store the value of THIS in a variable (self or that), because THIS in a regular function points to undefined in strict mode
+
+    const self = this; // self or that, because this is in a regular function, and it points to the jonas2 object
+
+    const isMillennial = function () {
+      // console.log(this); // undefined, because this is in a regular function, and it points to undefined in strict mode
+
+      console.log(self);
+      console.log(self.year >= 1981 && self.year <= 1996);
+    };
+    isMillennial();
+
+    // Solution 2: use an arrow function inside the method, because arrow functions do not have their own this keyword, and they inherit it from the parent scope (jonas2 object), so it points to the jonas2 object
+
+    const isMillennialArrow = () => {
+      console.log(this); // arrow function here inherits THIS from the parent scope (jonas2 object), so it points to the jonas2 object
+      console.log(this.year >= 1981 && this.year <= 1996);
+    };
+    isMillennialArrow();
+  },
+
+  //greet: () => console.log(`Hey ${this.firstName}`),
+
+  // undefined, because this is in an arrow function, and it inherits this from the parent scope (global execution context), so it points to the window object
+
+  greet: function () {
+    console.log(this);
+    console.log(`Hey ${this.firstName}`);
+  },
+};
+
+jonas2.greet(); // jonas2 object, because this is in a method, and it points to the object that is calling the method
+
+jonas2.calcAge(); // jonas2 object, because this is in a method, and it points to the object that is calling the method
+
+//
+// Arguments keyword
+//
+
+const addExpr2 = function (a, b) {
+  console.log(arguments);
+  return a + b;
+};
+
+addExpr2(2, 3);
+addExpr2(2, 3, 4, 5); // arguments keyword is an array-like object that contains all the arguments passed to the function
+
+const addArrow2 = (a, b) => {
+  //console.log(arguments); // ReferenceError: arguments is not defined in arrow functions (!!!)
+  return a + b;
+};
+
+addArrow2(2, 3);
