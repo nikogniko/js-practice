@@ -5,6 +5,9 @@
 // - Scoping and the Scope Chain
 // - Hoisting and the Temporal Dead Zone
 // - The this Keyword
+// - Regular functions vs. Arrow functions
+// - Arguments keyword
+// - Object References in Practice (Shallow vs Deep Copies)
 
 'use strict';
 
