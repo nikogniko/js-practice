@@ -241,3 +241,102 @@ const addArrow2 = (a, b) => {
 };
 
 addArrow2(2, 3);
+
+//
+//
+// Object References in Practice (Shallow vs Deep Copies)
+//
+//
+
+console.log(
+  `----- Object References in Practice (Shallow vs Deep Copies) -----`,
+);
+
+// we cann't reassign --const-- values but we can
+// -- change the properties -- of const objects,
+// because the reference to the object in memory is still the same
+
+// SHALLOW COPY: when we copy an object, we only copy the first-level properties of the object, not the nested objects. This means that if we change a property of the copied object, it will also change the property of the original object, because they both point to the same nested objects in memory.
+
+// Example of shallow copy:
+// {... object} - spread operator
+// copy only the first-level properties of the object, not the nested objects
+
+// DEEP COPY: when we copy an object, we create a new object in memory, and get a full copy of the all properties of the original object to the new object. This means that if we change a property of the copied object, it will not change the property of the original object, because they are two different objects in memory.
+
+// Example of deep copy:
+// structuredClone(object) - built-in function that creates a deep copy of an object
+// copy all the properties of the original object to the new object, including the nested objects, except for functions, symbols, and non-enumerable properties
+
+const jessica = {
+  firstName: 'Jessica',
+  lastName: 'Williams',
+  age: 27,
+};
+
+function marryPerson(originalPerson, newLastName) {
+  originalPerson.lastName = newLastName;
+  return originalPerson;
+}
+
+const married2Jessica = marryPerson(jessica, 'Davis');
+
+const marriedJessica = jessica; // this is a reference to the same object in memory, not a copy of the object
+
+//marriedJessica.lastName = 'Watson'; // this changes the lastName property of the original object, because marriedJessica is a reference to the same object in memory
+
+console.log('Before marriage:', jessica);
+console.log('After marriage:', marriedJessica);
+
+const jessica2 = {
+  firstName: 'Jessica',
+  lastName: 'Williams',
+  age: 27,
+  family: ['Alice', 'Bob'],
+};
+
+// Shallow copy
+
+const jessicaCopy = { ...jessica2 }; // this is a shallow copy of the object, because it only copies the properties of the object, but not the nested objects (like the family array)
+
+jessicaCopy.lastName = 'Davis'; // this changes the lastName property of the copy, but not the original object
+
+jessicaCopy.family.push('Mary');
+jessicaCopy.family.push('John');
+// this changes the family array of the copy, but also affects the original object, because the family array is a reference to the same array in memory
+
+console.log('Before copy:', jessica2);
+console.log('After copy:', jessicaCopy);
+
+// Deep copy
+
+const jessicaClone = structuredClone(jessica2); // this is a deep copy of the object, because it creates a new object in memory, and copies all the properties of the original object to the new object
+
+jessicaClone.family.push('Mary');
+jessicaClone.family.push('John');
+
+console.log('Before clone:', jessica2);
+console.log('After clone:', jessicaClone);
+
+//
+// Structural Sharing
+//
+
+const jessica3 = {
+  firstName: 'Jessica',
+  family: ['Alice', 'Bob'],
+  address: { city: 'Kyiv', zip: '01001' },
+};
+
+// Update family and address without changing the original object and without a heavy deep clone:
+const updatedJessica = {
+  ...jessica3,
+  family: [...jessica3.family, 'Mary'],
+  address: {
+    ...jessica3.address,
+    city: 'Lviv',
+  },
+};
+
+console.log('Original:', jessica3);
+console.log('Updated:', updatedJessica);
