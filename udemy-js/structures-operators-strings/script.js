@@ -49,6 +49,17 @@ const restaurant = {
   order: function (starterIndex, mainIndex) {
     return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
   },
+
+  orderDelivery: function ({
+    starterIndex = 1,
+    mainIndex = 0,
+    time = '20:00',
+    address,
+  }) {
+    console.log(
+      `Order received! ${this.starterMenu[starterIndex]} and ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}`,
+    );
+  },
 };
 
 console.log(`----- Destructuring Arrays -----`);
@@ -109,6 +120,71 @@ const [p = 1, q = 1, r = 1] = [8, 9];
 console.log(p, q, r); // 8 9 1
 
 //
+//
+// Destructuring objects
+//
+//
+
+console.log(`----- Destructuring Objects -----`);
+
+const { name, openingHours, categories } = restaurant;
+
+console.log(name, openingHours, categories);
+
+// Renaming variables
+
+const {
+  name: restaurantName,
+  openingHours: hours,
+  categories: tags,
+} = restaurant;
+
+console.log(restaurantName, hours, tags);
+
+// Setting default values
+
+const { menu = [], starterMenu: starters = [] } = restaurant;
+
+console.log(menu, starters); // [] (default value) ['Focaccia', 'Bruschetta', 'Garlic Bread', 'Caprese Salad']
+
+// Mutating variables
+
+let a1 = 111;
+let b1 = 999;
+const obj = { a: 23, b: 7, c: 14 };
+
+// To mutate the variables a and b, we need to wrap the assignment in parentheses
+({ a: a1, b: b1 } = obj);
+
+console.log(a1, b1); // 23 7
+
+// Nested objects
+
+const {
+  fri: { open: op, close: cl },
+} = openingHours;
+
+console.log(op, cl); // 11 23
+
+// Useful for functions that take an object as an argument and then destructure it in the function signature
+// -> metod orderDelivery in the restaurant object
+
+console.log(
+  `--- Calling the orderDelivery method in the restaurant object with an object as an argument:`,
+);
+
+restaurant.orderDelivery({
+  time: '22:30',
+  address: 'Via del Sole, 21',
+  mainIndex: 2,
+  starterIndex: 2,
+});
+
+restaurant.orderDelivery({
+  address: 'Via del Sole, 21',
+  starterIndex: 1,
+});
+
 //
 // Data needed for a later exercise
 const flights =
