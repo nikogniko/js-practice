@@ -1,5 +1,7 @@
 // 9 - Data Structures, Modern Operators and Strings
 
+// Iterables: arrays, strings, maps, sets. NOT objects!
+
 // Plan:
 // Destructuring Arrays
 // Destructuring Objects
@@ -58,6 +60,12 @@ const restaurant = {
   }) {
     console.log(
       `Order received! ${this.starterMenu[starterIndex]} and ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}`,
+    );
+  },
+
+  orderPasta: function (ing1, ing2, ing3) {
+    console.log(
+      `Here is your delicious pasta with ${ing1}, ${ing2} and ${ing3}`,
     );
   },
 };
@@ -185,6 +193,80 @@ restaurant.orderDelivery({
   starterIndex: 1,
 });
 
+//
+//
+// Spread operator
+//
+//
+
+//  The spread operator allows us to "spread" the elements of an array into a new array.
+
+// Multiple values separated by a comma are usually only expected
+// - when we pass arguments into a function or
+// - when we build a new array.
+
+console.log(`----- Spread Operator -----`);
+
+const arr1 = [7, 8, 9];
+const badNewArr = [1, 2, arr1[0], arr1[1], arr1[2]];
+
+console.log('Bad new array:', badNewArr);
+
+// The spread operator allows us to "spread" the elements of an array into a new array
+const goodNewArr = [1, 2, ...arr1];
+console.log('Good new array:', goodNewArr);
+
+// We'll get separate elements of the array, not the array itself
+console.log(...goodNewArr);
+
+//
+const newMenu = [...restaurant.mainMenu, 'Gnocci'];
+console.log('New menu:', newMenu);
+
+// Copying arrays
+const mainMenuCopy = [...restaurant.mainMenu];
+console.log('Main menu copy:', mainMenuCopy);
+
+// Joining 2 arrays
+const joinedArrays = [...restaurant.starterMenu, ...restaurant.mainMenu];
+console.log('Joined arrays:', joinedArrays);
+
+// Iterable
+const str = 'Jonas';
+const letters = [...str, ' ', 'S.'];
+console.log('Letters:', letters); // ['J', 'o', 'n', 'a', 's', ' ', 'S.']
+
+// Real-world example
+const ingredients = [
+  //   prompt("Let's make pasta! Ingredient 1?"),
+  //   prompt('Ingredient 2?'),
+  //   prompt('Ingredient 3?'),
+];
+
+console.log(ingredients);
+
+restaurant.orderPasta(...ingredients);
+
+// Objects are not iterables, so the spread operator does not work on objects. However, we can use the spread operator to create a new object by copying properties from an existing object.
+
+const newRestaurant = { ...restaurant, founder: 'Giuseppe', foundedIn: 1998 };
+
+console.log('New restaurant:', newRestaurant);
+
+const restaurantCopy = { ...restaurant };
+restaurantCopy.name = 'Ristorante Roma';
+console.log('Restaurant copy:', restaurantCopy.name);
+console.log('Original restaurant name:', restaurant.name);
+
+//
+//
+// Rest pattern and parameters
+//
+//
+
+console.log(`----- Rest Pattern and Parameters -----`);
+
+//
 //
 // Data needed for a later exercise
 const flights =
