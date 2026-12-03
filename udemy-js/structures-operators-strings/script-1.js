@@ -2,26 +2,11 @@
 
 // Iterables: arrays, strings, maps, sets. NOT objects!
 
-// Plan:
+// Plan (Part-1):
 // Destructuring Arrays
 // Destructuring Objects
 // The Spread Operator
 // Rest Pattern and Parameters
-// Short Circuiting (&& and ||)
-// The Nullish Coalescing Operator (??)
-// Logical Assignment Operators
-// Looping Arrays: The for-of Loop
-// Enhanced Object Literals
-// Optional Chaining (?.)
-// Looping Objects: Object Keys, Values, and Entries
-// Sets
-// New operations to make Sets more useful
-// Maps: Fundamentals
-// Maps: Iteration
-// Working with Strings - Part 1
-// Working with Strings - Part 2
-// Working with Strings - Part 3
-// String Methods
 
 'use strict';
 
@@ -67,6 +52,11 @@ const restaurant = {
     console.log(
       `Here is your delicious pasta with ${ing1}, ${ing2} and ${ing3}`,
     );
+  },
+
+  orderPizza: function (mainIngredient, ...otherIngredients) {
+    console.log(mainIngredient);
+    console.log(otherIngredients);
   },
 };
 
@@ -264,28 +254,62 @@ console.log('Original restaurant name:', restaurant.name);
 //
 //
 
+// Rest pattern looks exactly like the spread operator, but it does the opposite of the spread operator.
+
+// The rest pattern collects multiple elements and packes them into an array.
+
+// Uses on the left side of the = sign
+
 console.log(`----- Rest Pattern and Parameters -----`);
 
-//
-//
-// Data needed for a later exercise
-const flights =
-  '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
+// 1) Destructuring
 
-const italianFoods = new Set([
-  'pasta',
-  'gnocchi',
-  'tomatoes',
-  'olive oil',
-  'garlic',
-  'basil',
-]);
+// SPREAD, because on the RIGHT side of the = sign
 
-const mexicanFoods = new Set([
-  'tortillas',
-  'beans',
-  'rice',
-  'tomatoes',
-  'avocado',
-  'garlic',
-]);
+const arr0 = [1, 2, ...[3, 4]];
+
+// REST, because on the LEFT side of the = sign
+
+const [a0, b0, ...others] = [1, 2, 3, 4, 5];
+console.log(a0, b0, others); // 1 2 [3, 4, 5]
+
+// Combining them
+
+const [pizza, , risotto, ...otherFoods] = [
+  ...restaurant.mainMenu,
+  ...restaurant.starterMenu,
+];
+
+console.log(pizza, risotto, otherFoods);
+
+// Objects
+
+const { sat, ...weekdays } = restaurant.openingHours;
+
+console.log('Opening hours:', restaurant.openingHours);
+console.log('Saturday:', sat);
+console.log('Weekdays:', weekdays);
+
+// 2) Functions
+
+const add = function (...numbers) {
+  let sum = 0;
+  for (let i = 0; i < numbers.length; i++) {
+    sum += numbers[i];
+  }
+  console.log('Sum:', sum);
+  return sum;
+};
+
+add(2, 3); // 5
+add(5, 3, 7, 2); // 17
+add(8, 2, 5, 3, 2, 1, 4); // 25
+
+const x0 = [23, 5, 7];
+add(...x0); // 35
+
+// Real-world example
+
+restaurant.orderPizza('mushrooms', 'onion', 'olives', 'spinach');
+
+restaurant.orderPizza('mushrooms'); // only one argument, the rest parameter will be an empty array
