@@ -101,4 +101,53 @@ const restaurant = {
 //
 //
 
+// && and || operators can use any data type, return any data type, and do short-circuiting
+
+// Short-circuting means that
+// if the first value is a truthy or falsy value,
+// it will return that value immediately, without even evaluating the second value.
+
 console.log(`----- Short Circuiting (&& and ||) -----`);
+
+console.log('--- OR ---');
+
+// The OR operator (||) returns the first truthy value it encounters, or the last value if all are falsy.
+
+console.log(3 || 'Jonas'); // 3
+console.log('' || 'Jonas'); // Jonas
+console.log(true || 0); // true
+console.log(undefined || null); // null
+
+console.log(undefined || 0 || '' || 'Hello' || 23 || null); // Hello
+
+const guests1 = restaurant.numGuests ? restaurant.numGuests : 10;
+console.log(guests1); // 10
+
+restaurant.numGuests = 23;
+const guests2 = restaurant.numGuests || 10;
+console.log(guests2); // 23
+
+console.log('--- AND ---');
+
+// The AND operator (&&) returns the first falsy value it encounters, or the last value if all are truthy.
+
+console.log(0 && 'Jonas'); // 0
+console.log(7 && 'Jonas'); // Jonas
+
+console.log('Hello' && 23 && null && 'jonas'); // null
+
+// Practical example
+
+if (restaurant.orderPasta) {
+  restaurant.orderPasta('mushrooms', 'spinach', 'onions');
+}
+
+// Another way to do it using short-circuiting
+restaurant.orderPasta &&
+  restaurant.orderPasta('mushrooms', 'spinach', 'onions');
+
+//
+// Nullish Coalescing Operator (??)
+//
+
+console.log(`----- Nullish Coalescing Operator (??) -----`);
