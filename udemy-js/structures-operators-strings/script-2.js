@@ -151,3 +151,19 @@ restaurant.orderPasta &&
 //
 
 console.log(`----- Nullish Coalescing Operator (??) -----`);
+
+restaurant.numGuests = 0;
+const guests3 = restaurant.numGuests || 10;
+console.log(guests3); // 10
+
+// Nullish values are null and undefined (NOT 0 or '')
+
+const guestCorrect = restaurant.numGuests ?? 10;
+console.log(guestCorrect); // 0
+
+//
+//
+// Logical Assignment Operators
+//
+//
+console.log(`----- Logical Assignment Operators -----`);
