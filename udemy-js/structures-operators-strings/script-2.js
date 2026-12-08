@@ -148,7 +148,9 @@ restaurant.orderPasta &&
   restaurant.orderPasta('mushrooms', 'spinach', 'onions');
 
 //
+//
 // Nullish Coalescing Operator (??)
+//
 //
 
 console.log(`----- Nullish Coalescing Operator (??) -----`);
@@ -167,6 +169,7 @@ console.log(guestCorrect); // 0
 // Logical Assignment Operators
 //
 //
+
 console.log(`----- Logical Assignment Operators -----`);
 
 const rest1 = {
@@ -297,7 +300,7 @@ const [gk, ...fieldPlayers] = players1;
 console.log('Goalkeeper of team 1:', gk);
 console.log('Field Players of team 1:', fieldPlayers);
 
-//3
+// 3
 const allPlayers = [...players1, ...players2];
 console.log('Players from both teams:', allPlayers);
 
@@ -306,36 +309,61 @@ const players1Final = [...players1, 'Thiago', 'Coutinho', 'Perisic'];
 console.log('Players from team 1 + substitutes (final):', players1Final);
 
 // 5
+// const {
+//   odds: { team1, x: draw, team2 },
+// } = game; // another way to destructure nested objects
+
 const { team1, x: draw, team2 } = game.odds;
 console.log('Team 1 odds:', team1);
 console.log('Draw odds:', draw);
 console.log('Team 2 odds:', team2);
 
 // 6
+
+// Simpler solution is commented
+
 function printGoals(...players) {
   console.log('Players:', players);
-  let result = '';
-  for (let i = 0; i < players.length; i++) {
-    if (players.length - i === 2) {
-      result += players[i] + ' and ';
-      continue;
-    }
-    if (players.length - i === 1) {
-      result += players[i];
-      continue;
-    }
 
-    result += players[i] + ', ';
+  if (players.length === 0) {
+    console.log('No goals were scored.');
+    return;
   }
-  result += ` in total scored ${players.length} goals.`;
-  console.log(result);
+
+  const goalWord = players.length === 1 ? 'goal' : 'goals';
+  // let result = '';
+
+  // for (let i = 0; i < players.length; i++) {
+  //   if (players.length - i === 2) {
+  //     result += players[i] + ' and ';
+  //     continue;
+  //   }
+  //   if (players.length - i === 1) {
+  //     result += players[i];
+  //     continue;
+  //   }
+
+  //   result += players[i] + ', ';
+  // }
+
+  // result += ` in total scored ${players.length} ${goalWord}.`;
+  // console.log(result);
+
+  const names =
+    players.length > 1
+      ? `${players.slice(0, -1).join(', ')} and ${players.at(-1)}`
+      : players[0];
+
+  console.log(`${names} in total scored ${players.length} ${goalWord}.`);
 }
 
+printGoals();
+printGoals('Davies');
+printGoals('Davies', 'Muller');
 printGoals('Davies', 'Muller', 'Lewandowski', 'Kimmich', 'Goretzka');
 printGoals(...game.scored);
 
 // 7
-
 const message =
   (team1 < team2 && 'Team 1 is more likely to win') ||
   (team2 < team1 && 'Team 2 is more likely to win') ||
@@ -344,3 +372,11 @@ const message =
 console.log('Team 1 odds:', team1);
 console.log('Team 2 odds:', team2);
 console.log(message);
+
+//
+//
+// Looping Arrays: The for-of Loop
+//
+//
+
+console.log(`----- Looping Arrays: The for-of Loop -----`);
