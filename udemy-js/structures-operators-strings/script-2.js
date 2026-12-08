@@ -167,3 +167,57 @@ console.log(guestCorrect); // 0
 //
 //
 console.log(`----- Logical Assignment Operators -----`);
+
+const rest1 = {
+  name: 'Capri',
+  // numGuests: 20,
+  numGuests: 0, // falsy value
+};
+
+const rest2 = {
+  name: 'La Piazza',
+  owner: 'Giovanni Rossi',
+};
+
+//
+// OR assignment operator
+//
+
+// if the value of the property is falsy, it assigns the value on the right side of the operator to the property.
+
+// rest1.numGuests = rest1.numGuests || 10;
+// rest2.numGuests = rest2.numGuests || 10;
+
+// rest1.numGuests ||= 10; // retuns 10 because rest1.numGuests is 0, which is a falsy value
+// rest2.numGuests ||= 10;
+
+//
+// Nullish assignment operator
+//
+
+// if the value of the property is nullish (null or undefined), it assigns the value on the right side of the operator to the property.
+//
+
+rest1.numGuests ??= 10;
+rest2.numGuests ??= 10;
+
+console.log('1) rest1:', rest1);
+console.log('rest2:', rest2);
+
+//
+// AND assignment operator
+//
+
+// if the value of the property is truthy, it assigns the value on the right side of the operator to the property.
+
+// if the value of the property is falsy, it does nothing.
+//
+
+// rest1.owner = rest1.owner && '<ANONYMOUS>'; // returns Undefined because rest1.owner is undefined
+// rest2.owner = rest2.owner && '<ANONYMOUS>';
+
+rest1.owner &&= '<ANONYMOUS>';
+rest2.owner &&= '<ANONYMOUS>';
+
+console.log('2) rest1:', rest1);
+console.log('rest2:', rest2);
