@@ -462,3 +462,50 @@ for (let book of books) {
   book.onlineContent ??
     console.log(`"${book.title}" provides no data about its online content`);
 }
+
+console.log(`----- Logical Assignment Operators -----`);
+
+console.log(`--- Task 7.1 ---`);
+// Some of the book objects from the books array are missing the edition property. Loop over the books array, and assign this property with a number 1 (if it doesn't already exist). Use logical assignment operators.
+
+function printEditionProperty() {
+  for (let i = 0; i < books.length; i++) {
+    console.log(`book ${i + 1} edition: ${books[i].edition}`);
+  }
+  console.log(`------------------------`);
+}
+
+printEditionProperty();
+
+for (let book of books) {
+  book.edition ??= 1;
+}
+
+printEditionProperty();
+
+console.log(`--- Task 7.2 ---`);
+// Some of the book objects from the books array have the highlighted property, which by default is set to true.
+// Iterate over the books array, and if the  property is less than 4.2, reassign it with false.
+
+//Use the &&= operator (tip: you may also need the ! operator)
+
+function printHighlightedPropertyAndRating() {
+  for (let i = 0; i < books.length; i++) {
+    console.log(
+      `book ${i + 1} highlighted: ${books[i].highlighted}, rating: ${books[i].thirdParty.goodreads.rating}`,
+    );
+  }
+  console.log(`------------------------`);
+}
+
+printHighlightedPropertyAndRating();
+
+for (let i = 0; i < books.length; i++) {
+  books[i].highlighted &&= !(books[i].thirdParty.goodreads.rating < 4.2);
+}
+
+printHighlightedPropertyAndRating();
+
+console.log(`----- Looping Arrays: The for-of Loop -----`);
+
+console.log(`--- Task 8.1 ---`);
