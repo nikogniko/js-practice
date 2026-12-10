@@ -408,6 +408,10 @@ for (const [i, el] of menu.entries()) {
   console.log(`${i + 1}: ${el}`);
 }
 
+//
+// Enhanced Object Literals
+//
+
 console.log(`----- Enhanced Object Literals -----`);
 
 // Enhanced object literals allow us to define objects in a more concise way, especially when we have variables with the same name as the property we want to create.
@@ -419,3 +423,43 @@ console.log(`----- Enhanced Object Literals -----`);
 console.log(openingHours);
 
 console.log(restaurant);
+
+//
+//
+// Optional Chaining (?.)
+//
+//
+
+// if a certain property does not exist, it will return undefined instead of throwing an error. This is useful when we want to access nested properties of an object, but we are not sure if the property exists.
+
+console.log(`----- Optional Chaining (?.) -----`);
+
+// Without optional chaining
+//console.log(restaurant.openingHours.mon.open); // throws an error because mon does not exist and it Cannot read properties of undefined
+
+// WITH optional chaining
+console.log('Friday opening hours:', restaurant.openingHours.fri?.open); // 11
+console.log('Monday opening hours:', restaurant.openingHours?.mon?.open); // undefined
+
+// Example
+// Optional chaining + nullish coalescing operator (??)
+const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+for (const day of days) {
+  const open = restaurant.openingHours[day]?.open ?? 'closed';
+  const addInfo = open === 'closed' ? 'are closed' : `open at ${open}`;
+  console.log(`On ${day}, we ${addInfo}`);
+}
+
+// Methods
+console.log(restaurant.order?.(0, 1) ?? 'Method does not exist'); // returns the order
+console.log(restaurant.orderRisotto?.(0, 1) ?? 'Method does not exist'); // returns 'Method does not exist'
+
+// Arrays
+const users = [
+  { name: 'Jonas', email: 'jonas@example.com' },
+  { name: 'Martha', email: 'martha@example.com' },
+];
+
+console.log(users[0]?.name ?? 'User array empty'); // Jonas
+console.log(users[2]?.name ?? 'User array empty'); // User array empty
