@@ -11,6 +11,7 @@
 // Enhanced Object Literals
 // Optional Chaining (?.)
 // Looping Objects: Object Keys, Values, and Entries
+// Challenge 9.2 - Coding Challenge #2
 // Sets
 // New operations to make Sets more useful
 // Maps: Fundamentals
@@ -463,3 +464,61 @@ const users = [
 
 console.log(users[0]?.name ?? 'User array empty'); // Jonas
 console.log(users[2]?.name ?? 'User array empty'); // User array empty
+
+//
+//
+// Looping objects: Object Keys, Values, and Entries
+//
+//
+
+// We can't loop over objects directly, but we can use Object.keys(), Object.values(), and Object.entries() to loop over the keys, values, and entries of an object.
+
+console.log(`----- Looping objects: Object Keys, Values, and Entries -----`);
+
+// Object.keys() returns an array of the object's own enumerable property names (keys)
+console.log('Object keys:', Object.keys(restaurant));
+
+// Object.values() returns an array of the object's own enumerable property values
+console.log('Object values:', Object.values(restaurant));
+
+// Object.entries() returns an array of the object's own enumerable property [key, value] pairs
+console.log('Object entries:', Object.entries(restaurant));
+
+console.log(`-------------`);
+
+// Property NAMES
+//
+
+const properties = Object.keys(openingHours);
+console.log('Properties:', properties);
+
+let openStr = `We are open on ${properties.length} days: `;
+
+for (const day of properties) {
+  openStr += `${day}, `;
+}
+
+console.log(openStr);
+
+// Property VALUES
+//
+
+const values = Object.values(openingHours);
+console.log('Values:', values);
+
+// Property ENTRIES
+
+// Entire object
+const entries = Object.entries(openingHours);
+console.log('Entries:', entries);
+
+// [key, value] pair
+for (const [key, { open, close }] of entries) {
+  console.log(`On ${key}, we are open from ${open} to ${close}`);
+}
+
+// for (const day of Object.keys(openingHours)) {
+//   const open = openingHours[day].open;
+//   const close = openingHours[day].close;
+//   console.log(`On ${day}, we are open from ${open} to ${close}`);
+// }
