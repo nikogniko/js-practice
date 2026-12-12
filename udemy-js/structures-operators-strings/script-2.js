@@ -3,6 +3,7 @@
 // Iterables: arrays, strings, maps, sets. NOT objects!
 
 // Plan (Part-2):
+
 // Short Circuiting (&& and ||)
 // The Nullish Coalescing Operator (??)
 // Logical Assignment Operators
@@ -12,40 +13,8 @@
 // Optional Chaining (?.)
 // Looping Objects: Object Keys, Values, and Entries
 // Challenge 9.2 - Coding Challenge #2
-// Sets
-// New operations to make Sets more useful
-// Maps: Fundamentals
-// Maps: Iteration
-// Working with Strings - Part 1
-// Working with Strings - Part 2
-// Working with Strings - Part 3
-// String Methods
 
 'use strict';
-
-//
-//
-// Data needed for a later exercise
-// const flights =
-//   '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
-
-// const italianFoods = new Set([
-//   'pasta',
-//   'gnocchi',
-//   'tomatoes',
-//   'olive oil',
-//   'garlic',
-//   'basil',
-// ]);
-
-// const mexicanFoods = new Set([
-//   'tortillas',
-//   'beans',
-//   'rice',
-//   'tomatoes',
-//   'avocado',
-//   'garlic',
-// ]);
 
 // Data needed for first part of the section
 const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -522,3 +491,77 @@ for (const [key, { open, close }] of entries) {
 //   const close = openingHours[day].close;
 //   console.log(`On ${day}, we are open from ${open} to ${close}`);
 // }
+
+///////////////////////////////////////////////
+//
+// Coding Challenge #2
+//
+//
+
+/* Let's continue with our football betting app!
+
+1. Loop over the game.scored array and print each player name to the console, along with the goal number (Example: "Goal 1: Lewandowski")
+2. Use a loop to calculate the average odd and log it to the console (We already studied how to calculate averages, you can go check if you don't remember)
+3. Print the 3 odds to the console, but in a nice formatted way, exactly like this:
+      Odds of victory Bayern Munich: 1.33
+      Odds of draw: 3.25
+      Odds of victory Borrussia Dortmund: 6.5
+Get the team names directly from the game object, don't hardcode them (except for "draw"). HINT: Note how the odds and the game objects have the same property names 😉
+
+Bonus: Create an object called 'scorers' which contains the names of the players who scored as properties, and the number of goals as the value. In this game, it will look like this:
+      {
+        Gnarby: 1,
+        Hummels: 1,
+        Lewandowski: 2
+      }
+*/
+
+console.log(`----- Challenge 9.2 -----`);
+// 1
+for (const [index, value] of game.scored.entries()) {
+  console.log(`Goal ${index + 1}: ${value}`);
+}
+
+console.log('--------------------');
+
+// 2
+const odds = Object.values(game.odds);
+let average = 0;
+
+for (const odd of odds) average += odd;
+
+average /= odds.length;
+
+console.log(`Average odd: ${average}`);
+
+console.log('--------------------');
+
+// 3
+
+// for (const key of Object.keys(game.odds)) {
+//   const str = game[key] ? `victory of ${game[key]}` : 'draw';
+//   console.log(`Odds of ${str}: ${game.odds[key]}`);
+// }
+
+for (const [key, odd] of Object.entries(game.odds)) {
+  const str = game[key] ? `victory of ${game[key]}` : 'draw';
+  console.log(`Odds of ${str}: ${odd}`);
+}
+
+console.log('-----------------------');
+
+// Bonus
+// Create an object called 'scorers' which contains the names of the players who scored as properties, and the number of goals as the value. In this game, it will look like this:
+// {
+//   Gnarby: 1,
+//   Hummels: 1,
+//   Lewandowski: 2
+// }
+
+const scorers = {};
+
+for (const player of game.scored) {
+  scorers[player] ? scorers[player]++ : (scorers[player] = 1);
+}
+
+console.log(scorers);
