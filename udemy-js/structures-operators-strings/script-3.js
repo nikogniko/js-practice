@@ -15,30 +15,6 @@
 
 'use strict';
 
-//
-//
-// Data needed for a later exercise
-// const flights =
-//   '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
-
-// const italianFoods = new Set([
-//   'pasta',
-//   'gnocchi',
-//   'tomatoes',
-//   'olive oil',
-//   'garlic',
-//   'basil',
-// ]);
-
-// const mexicanFoods = new Set([
-//   'tortillas',
-//   'beans',
-//   'rice',
-//   'tomatoes',
-//   'avocado',
-//   'garlic',
-// ]);
-
 // Data needed for first part of the section
 const weekdays = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
@@ -92,6 +68,29 @@ const restaurant = {
     console.log(otherIngredients);
   },
 };
+
+//
+// Data needed for a later exercise
+const flights =
+  '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
+
+const italianFoods = new Set([
+  'pasta',
+  'gnocchi',
+  'tomatoes',
+  'olive oil',
+  'garlic',
+  'basil',
+]);
+
+const mexicanFoods = new Set([
+  'tortillas',
+  'beans',
+  'rice',
+  'tomatoes',
+  'avocado',
+  'garlic',
+]);
 
 //
 //
@@ -153,7 +152,76 @@ console.log(
 console.log(new Set('jonasschmedtmann').size); // 11
 
 //
+//
 // New operations to make Sets more useful
+//
 //
 
 console.log(`----- New operations to make Sets more useful -----`);
+
+console.log('Italian foods: ', italianFoods);
+console.log('Mexican foods: ', mexicanFoods);
+
+//
+// INTERSECTION method
+//
+// common elements between two sets
+
+const commonFoods = italianFoods.intersection(mexicanFoods);
+
+console.log('Common foods between them (Intersection): ', commonFoods); // tomatoes, garlic
+
+console.log('Spread of common foods: ', ...commonFoods);
+
+//
+// UNION method
+//
+// first set plus second set (without the duplicates of common elements)
+
+const italianMexicanFusion = italianFoods.union(mexicanFoods);
+
+console.log('Italian-Mexican fusion foods (Union): ', italianMexicanFusion); // pasta,gnocchi,tomatoes,olive oil,garlic,basil,tortillas,beans,rice,avocado
+
+// Another way to get the union of two sets is to use the spread operator and the Set constructor:
+
+console.log([...new Set([...italianFoods, ...mexicanFoods])]);
+
+//
+// DIFFERENCE method
+//
+// first set minus second set (without the common elements)
+
+const uniqueItalianFoods = italianFoods.difference(mexicanFoods);
+
+console.log('Unique Italian foods (Difference): ', uniqueItalianFoods); // pasta,gnocchi,olive oil,basil
+
+const uniqueMexicanFoods = mexicanFoods.difference(italianFoods);
+
+console.log('Unique Mexican foods (Difference): ', uniqueMexicanFoods); // tortillas,beans,rice,avocado
+
+//
+// SYMMETRIC DIFFERENCE method
+//
+// first and second set minus the common elements
+
+const uniqueItalianAndMexicanFoods =
+  italianFoods.symmetricDifference(mexicanFoods);
+
+console.log(
+  'Unique Italian and Mexican foods (Symmetric Difference): ',
+  uniqueItalianAndMexicanFoods,
+); // pasta,gnocchi,olive oil,basil,tortillas,beans,rice,avocado
+
+//
+// DISJOINT method (isDisjointFrom)
+//
+// checks if two sets have no elements in common
+// (if the one set contains the other set)
+
+console.log(
+  'Does italianFoods not contain any elements from mexicanFoods?',
+  italianFoods.isDisjointFrom(mexicanFoods),
+); // false
+
+//
+//
