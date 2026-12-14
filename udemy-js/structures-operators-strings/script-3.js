@@ -225,3 +225,87 @@ console.log(
 
 //
 //
+// Maps: Fundamentals
+//
+//
+
+// A MAP is a collection of keyed data items, just like an Object. But the main difference is that Map allows keys of any type.
+
+// We can use the set method to add elements to a Map. The set method returns the map itself, so we can chain the set method.
+
+// A Map is also an iterable, so we can loop over the elements of a Map, BUT they do not have indexes.
+
+console.log(`----- Maps: Fundamentals -----`);
+
+const rest = new Map();
+
+// SET and GET methods
+//
+
+rest.set('name', 'Classico Italiano');
+rest.set(1, 'Firenze, Italy');
+console.log(rest.set(2, 'Lisbon, Portugal')); // returns the map itself, so we can chain the set method
+
+rest
+  .set('categories', ['Italian', 'Pizzeria', 'Vegetarian', 'Organic'])
+  .set('open', 11)
+  .set('close', 23)
+  .set(true, 'We are open :D')
+  .set(false, 'We are closed :(');
+
+console.log('Name property:', rest.get('name')); // Classico Italiano
+console.log('Open status:', rest.get(true)); // We are open :D
+console.log('Location property:', rest.get(1)); // Firenze, Italy
+
+const time = 8;
+const isOpen = time > rest.get('open') && time < rest.get('close');
+console.log('Is open:', isOpen); // true
+console.log('Open status (Reading By Boolean):', rest.get(isOpen)); // We are open :D
+
+// HAS method
+console.log('Does the map have the key "categories"?', rest.has('categories')); // true
+
+// DELETE method
+rest.delete(2);
+
+console.log('Does the map have the key "2"?', rest.has('2')); // false
+console.log('Updated map:', rest);
+
+// SIZE method
+console.log('Size of the map:', rest.size); // 7
+
+// CLEAR method
+// rest.clear();
+// console.log('Map after clearing:', rest); // Map(0) {}
+
+//
+// How to use an array as a key in a Map:
+//
+
+const arr = [1, 2];
+rest.set(arr, 'Test');
+console.log('Map with array as key:', rest);
+
+console.log('Getting value with array as key:', rest.get([1, 2])); // undefined
+
+// The above line returns undefined because the array [1, 2] is a different reference than the one used in the set method. To fix this, we need to store the array in a variable and use that variable as the key.
+
+console.log('Getting value with array as key:', rest.get(arr)); // Test
+
+//
+// How to use a DOM element as a key in a Map:
+//
+
+rest.set(document.querySelector('h1'), 'Heading');
+console.log('Map with DOM element as key:', rest);
+
+console.log(
+  'Getting value with DOM element as key:',
+  rest.get(document.querySelector('h1')),
+); // Heading
+
+//
+// Maps: Iteration
+//
+
+console.log(`----- Maps: Iteration -----`);
