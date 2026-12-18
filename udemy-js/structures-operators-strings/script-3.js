@@ -33,44 +33,6 @@ const openingHours = {
   },
 };
 
-const restaurant = {
-  name: 'Classico Italiano',
-  location: 'Via Angelo Tavanti 23, Firenze, Italy',
-  categories: ['Italian', 'Pizzeria', 'Vegetarian', 'Organic'],
-  starterMenu: ['Focaccia', 'Bruschetta', 'Garlic Bread', 'Caprese Salad'],
-  mainMenu: ['Pizza', 'Pasta', 'Risotto'],
-
-  // ES6 enhanced object literals
-  openingHours,
-
-  // we no longer need the function keyword when defining methods in an object literal
-
-  // order: function (starterIndex, mainIndex)
-
-  order(starterIndex, mainIndex) {
-    return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
-  },
-
-  orderDelivery({ starterIndex = 1, mainIndex = 0, time = '20:00', address }) {
-    console.log(
-      `Order received! ${this.starterMenu[starterIndex]} and ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}`,
-    );
-  },
-
-  orderPasta(ing1, ing2, ing3) {
-    console.log(
-      `Here is your delicious pasta with ${ing1}, ${ing2} and ${ing3}`,
-    );
-  },
-
-  orderPizza(mainIngredient, ...otherIngredients) {
-    console.log(mainIngredient);
-    console.log(otherIngredients);
-  },
-};
-
-//
-// Data needed for a later exercise
 const flights =
   '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
 
@@ -463,3 +425,67 @@ for (const [key, value] of gameEvents) {
 // Working with Strings - Part 1
 //
 //
+
+// Strings are primitive values, but they have methods and properties because JavaScript automatically converts them to String objects when we try to access a property or method on them.
+
+// All string return a string primitive, so we can chain string methods together.
+
+console.log(`----- Working with Strings - Part 1 -----`);
+
+// String primitives vs String objects
+
+console.log(new String('jonas')); // String {"jonas"}
+console.log(typeof new String('jonas')); // object
+console.log(typeof new String('jonas').slice(-1)); // string
+console.log(typeof 'jonas'); // string
+
+/////
+
+const airline = 'TAP Air Portugal';
+const plane = 'A320';
+
+// Indexing
+console.log(plane[0]); // A
+console.log(plane[1]); // 3
+console.log(plane[2]); // 2
+
+console.log('B737'[0]); // B
+
+// Length property
+console.log(airline.length); // 16
+console.log('B737'.length); // 4
+
+// String methods
+console.log(airline.indexOf('r')); // 6
+console.log(airline.lastIndexOf('r')); // 10
+console.log(airline.indexOf('Portugal')); // 8
+
+// Slice method - always returns a new string, does not mutate the original string
+
+console.log(airline.slice(4)); // Air Portugal
+console.log(airline.slice(8)); // Portugal
+
+// last value is not included in the slice
+console.log(airline.slice(4, 7)); // Air
+
+console.log(airline.slice(0, airline.indexOf(' '))); // TAP
+console.log(airline.slice(airline.lastIndexOf(' ') + 1)); // Portugal
+
+// we can also use negative indexes in the slice method, which counts from the end of the string
+
+console.log(airline.slice(-2)); // al
+console.log(airline.slice(1, -1)); // AP Air Portuga
+
+const checkMiddleSeat = function (seat) {
+  // B and E are middle seats
+  const s = seat.slice(-1);
+  if (s === 'B' || s === 'E') {
+    console.log('This is a middle seat.');
+  } else {
+    console.log('This is not a middle seat.');
+  }
+};
+
+checkMiddleSeat('11B'); // B
+checkMiddleSeat('23C'); // C
+checkMiddleSeat('3E'); // E
