@@ -346,3 +346,120 @@ console.log('Map to array:', [...question]);
 
 console.log('Map keys to array:', [...question.keys()]);
 console.log('Map values to array:', [...question.values()]);
+
+//
+//
+// Summary: Which data structure to use?
+//
+//
+
+// Sourses of data:
+// 1. from the program itself,
+// 2. from the UI,
+// 3. from external sources (API, file, database)
+
+// We should use an ARRAY when we need to
+// - store ordered data (e.g. list of items)
+// - access elements by index.
+// - these values might contain duplicates.
+// - when we need to manipulate data (add, remove, copy, etc.)
+
+// SETS
+// Use when:
+// - we need to store unique values of any type (primitive or object references).
+// - we need to remove duplicates from an array.
+// - we need to perform operations like union, intersection, difference, symmetric difference, and disjoint.
+// + when high performance is needed for large data sets (e.g. searching for an element).
+
+///////////////
+
+// OBJECTS
+
+// Use when:
+// - we need to include functions (methods).
+// - when working with JSON data from an API.
+
+// more traditional way of storing data, but not as flexible as Maps.
+// + easy to write and accsess properties with . and [].
+// + this keyword is available in methods.
+
+// MAPS
+
+// Use when:
+// - we siply need to map key to values.
+// - we need keys that are not strings (e.g. objects, arrays, functions).
+
+// + better performance than objects
+// + keys can have any type
+// + easy to iterate
+// + easy to compute size
+
+////////////////////////////////////////////////////
+//
+// Coding Challenge #3
+//
+
+/*
+Let's continue with our football betting app! This time, we have a map called gameEvents (see below) with a log of the events that happened during the game. The values are the events themselves, and the keys are the minutes in which each event happened (a football game has 90 minutes plus some extra time).
+
+1. Create an array 'events' of the different game events that happened (no duplicates)
+2. After the game has finished, is was found that the yellow card from minute 64 was unfair. So remove this event from the game events log.
+3. Compute and log the following string to the console: "An event happened, on average, every 9 minutes" (keep in mind that a game has 90 minutes)
+4. Loop over the events and log them to the console, marking whether it's in the first half or second half (after 45 min) of the game, like this:
+      [FIRST HALF] 17: ⚽️ GOAL
+*/
+
+console.log('----- Coding Challenge #3 -----');
+
+const gameEvents = new Map([
+  [17, '⚽️ GOAL'],
+  [36, '🔁 Substitution'],
+  [47, '⚽️ GOAL'],
+  [61, '🔁 Substitution'],
+  [64, '🟡 Yellow Card'],
+  [69, '🔴 Red Card'],
+  [70, '🔁 Substitution'],
+  [72, '🔁 Substitution'],
+  [76, '⚽️ GOAL'],
+  [80, '⚽️ GOAL'],
+  [92, '🟡 Yellow Card'],
+]);
+
+// 1
+console.log('-1-');
+
+const events = [...new Set(gameEvents.values())];
+console.log('Events (no duplicates):', events);
+
+// 2
+console.log('-2-');
+
+gameEvents.delete(64);
+console.log('Deleting yellow card event at minute 64:', gameEvents);
+
+// 3
+console.log('-3-');
+
+// Bonus: Use the actual game time (92 minutes) instead of 90 if the last event is after the 90th minute.
+
+const lastEventMinute = [...gameEvents.keys()].pop();
+const gameDuration = lastEventMinute > 90 ? lastEventMinute : 90;
+
+console.log(
+  `An event happened, on average, every ${Math.round(gameDuration / gameEvents.size)} minutes`,
+);
+
+// 4
+console.log('-4-');
+
+for (const [key, value] of gameEvents) {
+  console.log(`[${key <= 45 ? 'FIRST' : 'SECOND'} HALF] ${key}: ${value}`);
+}
+
+/////////////////
+
+//
+//
+// Working with Strings - Part 1
+//
+//
