@@ -489,3 +489,114 @@ const checkMiddleSeat = function (seat) {
 checkMiddleSeat('11B'); // B
 checkMiddleSeat('23C'); // C
 checkMiddleSeat('3E'); // E
+
+//
+// Working with Strings - Part 2
+//
+//
+// toLowerCase(), toUpperCase(), trim()
+// replace() and replaceAll()
+// includes(), startsWith(), endsWith()
+
+console.log(`----- Working with Strings - Part 2 -----`);
+
+// const airline = 'TAP Air Portugal';
+
+console.log(airline.toLowerCase()); // tap air portugal
+console.log(airline.toUpperCase()); // TAP AIR PORTUGAL
+
+// Fix capitalization in name
+//
+// toLowerCase(), toUpperCase(), trim()
+
+const passenger = 'jOnAs'; // Jonas
+const passengerLower = passenger.toLowerCase();
+const passengerCorrect =
+  passengerLower[0].toUpperCase() + passengerLower.slice(1);
+console.log('Fix capitalization:', passengerCorrect); // Jonas
+
+console.log('----');
+
+// Comparing emails
+const email = 'hello@outlook.com';
+const loginEmail = '   Hello@Outlook.com \n';
+console.log('Email:', email);
+console.log('Login Email:', loginEmail);
+
+// const lowerEmail = loginEmail.toLowerCase();
+// const trimmedEmail = lowerEmail.trim();
+
+const normalizedEmail = loginEmail.toLowerCase().trim();
+
+console.log('Normalized Email:', normalizedEmail);
+
+console.log('Are they the same?', email === normalizedEmail); // true
+
+console.log('----');
+
+// replace () method - replaces the first occurrence of a string with another string
+
+// replaceAll() method - replaces all occurrences of a string with another string
+
+const priceGB = '288,97£';
+console.log('Price in GB:', priceGB); // 288,97£
+
+const priceUS = priceGB.replace('£', '$').replace(',', '.');
+console.log('Price in US:', priceUS); // 288.97$
+
+console.log('----');
+
+const announcement =
+  'All passengers come to boarding door 23. Boarding door 23!';
+
+console.log('Announcement:', announcement.replace('door', 'gate')); // All passengers come to boarding gate 23. Boarding door 23!
+
+console.log(
+  'Announcement (replaceAll):',
+  announcement.replaceAll('door', 'gate'),
+); // All passengers come to boarding gate 23. Boarding gate 23!
+
+// Using regular expressions with the global flag to replace all occurrences of a string
+console.log(announcement.replace(/door/g, 'gate'));
+
+console.log('----');
+
+// Booleans
+//
+// incudes(), startWith(), endsWith() methods - return true or false
+
+const plane2 = 'AirbusA320neo';
+
+console.log(plane2.includes('A320')); // true
+console.log(plane2.includes('Boeing')); // false
+console.log(plane2.startsWith('Ai')); // true
+console.log(plane2.startsWith('AirB')); // false
+
+if (plane2.startsWith('Airbus') && plane2.endsWith('neo')) {
+  console.log('Part of the new Airbus family');
+}
+
+console.log('----');
+
+//
+// Practice exercise
+
+const checkBaggage = function (items) {
+  const baggage = items.toLowerCase();
+  if (baggage.includes('knife') || baggage.includes('gun')) {
+    console.log(items, '- You are NOT allowed on board');
+  } else {
+    console.log(items, '- Welcome on board');
+  }
+};
+
+checkBaggage('I have a laptop, some food and a pocket knife'); // You are NOT allowed on board
+checkBaggage('Socks and camera'); // You are allowed on board
+checkBaggage('Got some snacks and a gun for protection'); // You are NOT allowed on board
+
+//
+// Working with Strings - Part 3
+//
+//
+
+console.log(`----- Working with Strings - Part 3 -----`);
