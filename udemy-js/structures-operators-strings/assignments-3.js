@@ -390,3 +390,87 @@ console.log(isContributor('Robert Sedgewick'));
 console.log(`----- Working with Strings - Part 2 -----`);
 
 console.log(`--- Task 16.1 ---`);
+// Write a function called normalizeAuthorName that takes an author's name (string) as an argument,
+// and returns the same string, but the first name and last name are capitalized, and the "(Contributor)" part is removed (if exists).
+
+// You can be sure that the author's name always consists of two words separated by a space, and possibly ends with "(Contributor)". The string may also contain trailing spaces.
+
+function normalizeAuthorName(name) {
+  name = name.toLowerCase().replace('(contributor)', '').trim();
+
+  const capitalize = word => word[0].toUpperCase() + word.slice(1);
+
+  const [firstName, lastName] = name.split(' ');
+
+  return capitalize(firstName) + ' ' + capitalize(lastName);
+}
+
+const testAuthorName = '  JuliE sussMan (Contributor)';
+console.log('Original author name:   ', testAuthorName);
+
+console.log('Normalized author name: ', normalizeAuthorName(testAuthorName));
+
+// Alternative implementation
+//
+// const normalizeAuthorName = name =>
+//   name
+//     .toLowerCase()
+//     .replace('(contributor)', '')
+//     .trim()
+//     .split(' ')
+//     .map(word => word[0].toUpperCase() + word.slice(1))
+//     .join(' ');
+
+console.log('--- Task 16.2 ---');
+// Take the title of the second book (books[1]) from the books array,
+// and replace the word "Programs" with "Software". Assign the new string to the newBookTitle variable.
+
+const newBookTitle = books[1].title.replace('Programs', 'Software');
+console.log('Original book title: ', books[1].title);
+console.log('New book title: ', newBookTitle);
+
+console.log(`--- Task 16.3 ---`);
+// Write a function called logBookTheme that takes book's title (string), and logs to the console:
+
+// "This book is about computers" if the title starts with the word "computer",
+
+// "This book is about algorithms and data structures" if the title includes both the "algorithms" and "structures" words,
+
+// and, "This book is about some systems, but definitely not about operating systems" if the title ends with the word "system" or "systems", but doesn't include the word "operating".
+
+// The title may contain both small and capital letters.
+
+function logBookTheme(title) {
+  const normalizedTitle = title.toLowerCase().trim();
+  const preStr = `${title}: This book is about `;
+
+  if (normalizedTitle.startsWith('computer')) {
+    console.log(preStr + 'computers');
+  } else if (
+    normalizedTitle.includes('algorithms') &&
+    normalizedTitle.includes('structures')
+  ) {
+    console.log(preStr + 'algorithms and data structures');
+  } else if (
+    (normalizedTitle.endsWith('system') ||
+      normalizedTitle.endsWith('systems')) &&
+    !normalizedTitle.includes('operating')
+  ) {
+    console.log(
+      preStr + 'some systems, but definitely not about operating systems',
+    );
+  }
+  // else {
+  //   console.log(preStr + 'an unknown theme');
+  // }
+}
+
+for (const { title } of books) {
+  logBookTheme(title);
+}
+
+// Additional test cases
+logBookTheme('Computer Science. An Overview');
+logBookTheme('Algorithms and Data Structures');
+logBookTheme('Operating System Concepts');
+logBookTheme('Nowadays Systems');
