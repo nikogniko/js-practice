@@ -599,4 +599,76 @@ checkBaggage('Got some snacks and a gun for protection'); // You are NOT allowed
 //
 //
 
+// split() and join()
+
 console.log(`----- Working with Strings - Part 3 -----`);
+
+console.log('--> Splitting and joining strings');
+// split() method - splits a string into an array of substrings based on a specified separator
+
+console.log('a+very+nice+string'.split('+')); // [ 'a', 'very', 'nice', 'string' ]
+
+console.log('Jonas Schmedtmann'.split(' ')); // [ 'Jonas', 'Schmedtmann' ]
+
+const [firstName, lastName] = 'Jonas Schmedtmann'.split(' ');
+console.log('First name:', firstName);
+console.log('Last name:', lastName);
+
+// join() method - joins an array of strings into a single string, with a specified separator
+
+const newFullName = ['Mr.', firstName, lastName.toUpperCase()].join(' ');
+console.log('New full name:', newFullName);
+
+const capitalizedName = function (name) {
+  const names = name.split(' ');
+  const namesUpper = [];
+
+  for (const n of names) {
+    // Capitalize the first letter of each name and join them back together
+
+    // First way
+    // namesUpper.push(n[0].toUpperCase() + n.slice(1));
+
+    namesUpper.push(n.replace(n[0], n[0].toUpperCase()));
+  }
+  console.log(namesUpper.join(' '));
+};
+
+capitalizedName('jessica ann smith davis');
+capitalizedName('jonas schmedtmann');
+
+// Padding
+// padStart() and padEnd() methods - add padding to the start or end of a string, respectively up to a specified length
+
+console.log('---> Adding padding to a string:');
+
+const message = 'Go to gate 23!';
+console.log(message.padStart(25, '+').padEnd(30, '+')); // +++++++++++++Go to gate 23!+++++
+console.log('Jonas'.padStart(25, '+').padEnd(30, '+')); // ++++++++++++++++++++++Jonas
+
+// Real world example
+console.log('---> Masking credit card numbers:');
+
+const maskCreditCard = function (number) {
+  const str = number + ''; // convert number to string
+  const last = str.slice(-4); // get last 4 digits
+  return last.padStart(str.length, '*'); // pad the start of the string with '*' up to the length of the original string
+};
+
+console.log(maskCreditCard(65479485)); // *****9485
+console.log(maskCreditCard(1234567890123456)); // ************3456
+console.log(maskCreditCard('98765432109876367383877564554')); // ***************4554
+
+// Repeat
+console.log('---> Repeating a string:');
+
+const message2 = 'Bad weather... All departures delayed... ';
+console.log(message2.repeat(5));
+
+const planesInLine = function (n) {
+  console.log(`There are ${n} planes in line ${'✈️'.repeat(n)}`);
+};
+
+planesInLine(5);
+planesInLine(3);
+planesInLine(12);
