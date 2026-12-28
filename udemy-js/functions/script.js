@@ -127,3 +127,36 @@ const high5 = function () {
 document.body.addEventListener('click', high5);
 
 ['Jonas', 'Martha', 'Adam'].forEach(high5);
+
+//
+//
+// Functions Returning Functions
+//
+//
+
+console.log(`----- Functions Returning Functions -----`);
+
+const greet = function (greeting) {
+  return function (name) {
+    console.log(`${greeting} ${name}`);
+  };
+};
+
+// returns a function that takes a name and logs "Hey <name>"
+const greeterHey = greet('Hey');
+
+// that works because the returned function has access to the greeting variable in the outer function's scope, even after the outer function has finished executing (closure).
+
+greeterHey('Jonas');
+greeterHey('Sarah');
+
+greet('Hello')('Steve'); // Hello Steve
+
+const greeterHello = greet('Hello');
+greeterHello('Mike');
+
+// Arrow function (although this is a slightly confusing approach)
+
+const greetArrow = greeting => name => console.log(`${greeting} ${name}`);
+
+greetArrow('Welcome')('Anna');
