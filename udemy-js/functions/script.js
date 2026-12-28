@@ -87,3 +87,43 @@ newPassport(jonas);
 checkIn(flight, jonas);
 
 //
+//
+// Functions Accepting Callback Functions
+//
+//
+
+// JS uses callbacks all the time
+// Callback functions allow us to create abstractions, hiding the details of some code implementation from the user, so that they can use it without knowing how it works internally.
+
+console.log(`----- Functions Accepting Callback Functions -----`);
+
+const oneWord = function (str) {
+  return str.replaceAll(' ', '').toLowerCase();
+};
+
+const upperFirstWord = function (str) {
+  const [first, ...others] = str.split(' ');
+  return [first.toUpperCase(), ...others].join(' ');
+};
+
+// Higher-order function
+const transformer = function (str, fn) {
+  console.log(`Original string: ${str}`);
+  console.log(`Transformed string: ${fn(str)}`);
+
+  console.log(`Transformed by: ${fn.name}`);
+};
+
+transformer('JavaScript is the best!', upperFirstWord); // JAVASCRIPT is the best!
+
+transformer('JavaScript is the best!', oneWord); // javascriptisthebest!
+
+//
+
+const high5 = function () {
+  console.log('👋');
+};
+
+document.body.addEventListener('click', high5);
+
+['Jonas', 'Martha', 'Adam'].forEach(high5);
